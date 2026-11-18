@@ -651,7 +651,7 @@ private fun CachopasActor(c: CachopasState, g: StageGeo) {
             val fromLeft = c.pose == CachopasPose.PEEK_LEFT
             val cw = g.w * 0.42f
             val ch = if (photo) cw * 460f / 566f else cw * CACH_RATIO
-            val y = g.henTop + g.henH * 0.18f
+            val y = g.henTop + g.henH * 0.40f
             val hidden = if (fromLeft) -cw else g.w
             val shown = if (fromLeft) -cw * 0.16f else g.w - cw * 0.84f
             val x = hidden + (shown - hidden) * v
@@ -668,8 +668,8 @@ private fun CachopasActor(c: CachopasState, g: StageGeo) {
             if (c.line != null && v > 0.6f) {
                 SpeechBubble(
                     c.line, bubbleStyle,
-                    Modifier.placeAt(if (fromLeft) x + cw * 0.78f else x + cw * 0.22f, y + 4f, if (fromLeft) 0f else 1f, 1f),
-                    fontSize = 18.sp, maxWidth = 210.dp, tailX = if (fromLeft) 0.15f else 0.85f, seed = c.id.toInt(),
+                    Modifier.placeAt(if (fromLeft) x + cw * 0.55f else x + cw * 0.45f, y + 4f, if (fromLeft) 0.2f else 0.8f, 1f, clamp = true),
+                    fontSize = 18.sp, maxWidth = 190.dp, tailX = if (fromLeft) 0.2f else 0.8f, seed = c.id.toInt(),
                 )
             }
             FearMarks(if (fromLeft) x + cw * 0.85f else x + cw * 0.15f, y + ch * 0.1f, v, shiver)
@@ -689,7 +689,7 @@ private fun CachopasActor(c: CachopasState, g: StageGeo) {
             if (c.line != null && v > 0.6f) {
                 SpeechBubble(
                     c.line, bubbleStyle,
-                    Modifier.placeAt(if (c.fromLeft) x + cw * 0.6f else x + cw * 0.4f, y - 6f, if (c.fromLeft) 0.1f else 0.9f, 1f),
+                    Modifier.placeAt(if (c.fromLeft) x + cw * 0.6f else x + cw * 0.4f, y - 6f, if (c.fromLeft) 0.1f else 0.9f, 1f, clamp = true),
                     fontSize = 18.sp, maxWidth = 210.dp, tailX = if (c.fromLeft) 0.15f else 0.85f, seed = c.id.toInt(),
                 )
             }
@@ -713,7 +713,7 @@ private fun CachopasActor(c: CachopasState, g: StageGeo) {
             if (c.line != null && v > 0.6f) {
                 SpeechBubble(
                     c.line, bubbleStyle,
-                    Modifier.placeAt(x + cw / 2, y - 6f, 0.5f, 1f),
+                    Modifier.placeAt(x + cw / 2, y - 6f, 0.5f, 1f, clamp = true),
                     fontSize = 19.sp, maxWidth = 230.dp, tailX = if (c.fromLeft) 0.3f else 0.7f, seed = c.id.toInt(),
                 )
             }
@@ -752,7 +752,7 @@ private fun CachopasActor(c: CachopasState, g: StageGeo) {
             if (c.line != null && v > 0.6f) {
                 SpeechBubble(
                     c.line, bubbleStyle,
-                    Modifier.placeAt(cx, cy + d * 0.5f, if (c.fromLeft) 0.15f else 0.85f, 0f),
+                    Modifier.placeAt(cx, cy + d * 0.5f, if (c.fromLeft) 0.15f else 0.85f, 0f, clamp = true),
                     fontSize = 18.sp, maxWidth = 220.dp, tailX = if (c.fromLeft) 0.15f else 0.85f, tailUp = true, seed = c.id.toInt(),
                 )
             }

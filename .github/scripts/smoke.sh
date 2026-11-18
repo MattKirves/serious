@@ -56,7 +56,7 @@ shot 05_destruicao
 burst 60
 shot 06_mais_mesas
 # Capturas periódicas enquanto se joga, para apanhar o Cachopas e os eventos
-( for i in $(seq -w 1 16); do sleep 2.5; shot "play_$i"; done ) &
+( for i in $(seq -w 1 24); do sleep 1.5; shot "play_$i"; done ) &
 SHOTS=$!
 burst 120
 wait $SHOTS

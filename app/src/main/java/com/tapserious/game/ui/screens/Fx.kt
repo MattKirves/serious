@@ -22,11 +22,18 @@ import kotlin.math.sin
 import kotlin.random.Random
 
 /** Coloca o conteúdo de modo a que o ponto (ax, ay) do conteúdo (0..1) fique em (x, y) do pai. */
-fun Modifier.placeAt(x: Float, y: Float, ax: Float = 0.5f, ay: Float = 0.5f): Modifier =
+fun Modifier.placeAt(x: Float, y: Float, ax: Float = 0.5f, ay: Float = 0.5f, clamp: Boolean = false): Modifier =
     this.layout { measurable, constraints ->
         val p = measurable.measure(constraints.copy(minWidth = 0, minHeight = 0))
         layout(constraints.maxWidth, constraints.maxHeight) {
-            p.place((x - ax * p.width).roundToInt(), (y - ay * p.height).roundToInt())
+            var px = (x - ax * p.width).roundToInt()
+            var py = (y - ay * p.height).roundToInt()
+            if (clamp) {
+                // Mantém balões dentro do ecrã
+                px = px.coerceIn(0, (constraints.maxWidth - p.width).coerceAtLeast(0))
+                py = py.coerceIn(0, (constraints.maxHeight - p.height).coerceAtLeast(0))
+            }
+            p.place(px, py)
         }
     }
 
