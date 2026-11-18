@@ -7,8 +7,10 @@ shot() { adb exec-out screencap -p > "shots/$1.png"; echo "captura: $1"; }
 
 # Toca no centro do primeiro elemento com o texto indicado (via uiautomator).
 tap_text() {
-  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+  rm -f /tmp/ui.xml
+  timeout 20 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
   adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1
+  [ -f /tmp/ui.xml ] || { echo "uiautomator indisponível"; return 1; }
   local coords
   coords=$(python3 - "$1" <<'PY'
 import re, sys
@@ -25,14 +27,12 @@ PY
   adb shell input tap $coords
 }
 
-# Rajada de toques alternados esquerda/direita (em paralelo para fazer combos).
+# Rajada de toques: dois ciclos sequenciais em paralelo (mão esquerda e direita).
+# Nunca mais de 2 processos "input" em simultâneo, para não derrubar o emulador.
 burst() {
   local n=$1
-  for i in $(seq 1 "$n"); do
-    adb shell input tap 300 1700 &
-    adb shell input tap 780 1650 &
-    sleep 0.15
-  done
+  adb shell "for i in \$(seq 1 $n); do input tap 300 1750; done" &
+  adb shell "for i in \$(seq 1 $n); do input tap 780 1700; done" &
   wait
 }
 
@@ -42,7 +42,7 @@ adb shell am start -n $PKG/.MainActivity
 sleep 8
 shot 01_menu
 
-tap_text "JOGAR" || adb shell input tap 540 1700
+tap_text "JOGAR" || adb shell input tap 540 1755
 sleep 3
 shot 02_jogo_inicio
 
@@ -63,11 +63,11 @@ adb shell input keyevent KEYCODE_BACK
 sleep 2
 shot 08_menu_continuar
 
-tap_text "ESTATÍSTICAS" && sleep 2 && shot 09_estatisticas
+{ tap_text "ESTATÍSTICAS" || adb shell input tap 313 1985; } && sleep 2 && shot 09_estatisticas
 adb shell input keyevent KEYCODE_BACK; sleep 1
-tap_text "DEFINIÇÕES" && sleep 2 && shot 10_definicoes
+{ tap_text "DEFINIÇÕES" || adb shell input tap 761 1985; } && sleep 2 && shot 10_definicoes
 adb shell input keyevent KEYCODE_BACK; sleep 1
-tap_text "SOBRE" && sleep 2 && shot 11_sobre
+{ tap_text "SOBRE" || adb shell input tap 761 2155; } && sleep 2 && shot 11_sobre
 adb shell input keyevent KEYCODE_BACK; sleep 1
 
 # Persistência: matar e reabrir a app
@@ -78,6 +78,7 @@ sleep 5
 shot 12_reaberto
 
 adb logcat -d > shots/logcat.txt
+adb logcat -d -s AndroidRuntime:E > shots/crashes.txt
 if grep -E "FATAL EXCEPTION|AndroidRuntime: .*$PKG" shots/logcat.txt; then
   echo "CRASH detetado"
   exit 1

@@ -4,6 +4,14 @@ name: Smoke test (emulador)
 # tira capturas de ecrã e falha se a app crashar.
 on:
   workflow_dispatch:
+    inputs:
+      publish_branch:
+        description: "Publicar as capturas no ramo ci-screenshots"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
 
 jobs:
   smoke:
@@ -39,3 +47,14 @@ jobs:
         with:
           name: smoke-screenshots
           path: shots/
+      - name: Publicar capturas no ramo ci-screenshots
+        if: always() && inputs.publish_branch
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd shots
+          git init -q
+          git checkout -q -b ci-screenshots
+          git add -A
+          git -c user.name=ci -c user.email=ci@localhost commit -qm "capturas ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-screenshots
