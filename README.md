@@ -59,6 +59,8 @@ git tag v1.0.0
 git push origin v1.0.0
 ```
 
+Alternativa sem linha de comandos: **Actions → Build APK → Run workflow**, preenche `release_tag` (ex.: `v1.0.1`) e corre.
+
 A tag `v*` dispara o workflow, que compila o APK de release e cria automaticamente uma **GitHub Release** com os APKs anexados (separador **Releases**).
 
 **Assinatura.** O repositório inclui `app/debug.keystore` (chave de debug, não secreta) para que todos os APKs do CI tenham a mesma assinatura — assim podes atualizar a app por cima sem desinstalar. Para assinar a release com uma chave própria, cria estes *secrets* em **Settings → Secrets and variables → Actions**:

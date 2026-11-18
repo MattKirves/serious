@@ -11,6 +11,10 @@ on:
         description: "Compilar também o APK de release"
         type: boolean
         default: true
+      release_tag:
+        description: "Criar GitHub Release com esta tag (ex.: v1.0.0). Vazio = não publica"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -93,10 +97,12 @@ jobs:
             !dist/tap-serious-debug-*.apk
           if-no-files-found: warn
 
-      - name: GitHub Release (tags v*)
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: GitHub Release (tags v* ou execução manual com tag)
+        if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release_tag != '')
         uses: softprops/action-gh-release@v2
         with:
-          name: TAP SERIOUS ${{ github.ref_name }}
+          tag_name: ${{ inputs.release_tag || github.ref_name }}
+          target_commitish: ${{ github.sha }}
+          name: TAP SERIOUS ${{ inputs.release_tag || github.ref_name }}
           generate_release_notes: true
           files: dist/*.apk
