@@ -722,7 +722,8 @@ private fun CachopasActor(c: CachopasState, g: StageGeo) {
 
         CachopasPose.PORTRAIT -> {
             val d = g.w * 0.30f
-            val cx = if (c.fromLeft) d * 0.62f else g.w - d * 0.62f
+            // Sempre à direita: a esquerda é dos balões do Henrique
+            val cx = g.w - d * 0.62f
             val cy = g.hudBottom + d * 0.75f
             Box(
                 Modifier
@@ -752,8 +753,8 @@ private fun CachopasActor(c: CachopasState, g: StageGeo) {
             if (c.line != null && v > 0.6f) {
                 SpeechBubble(
                     c.line, bubbleStyle,
-                    Modifier.placeAt(cx, cy + d * 0.5f, if (c.fromLeft) 0.15f else 0.85f, 0f, clamp = true),
-                    fontSize = 18.sp, maxWidth = 220.dp, tailX = if (c.fromLeft) 0.15f else 0.85f, tailUp = true, seed = c.id.toInt(),
+                    Modifier.placeAt(cx, cy + d * 0.5f, 0.85f, 0f, clamp = true),
+                    fontSize = 18.sp, maxWidth = 220.dp, tailX = 0.85f, tailUp = true, seed = c.id.toInt(),
                 )
             }
         }

@@ -213,7 +213,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
             // Banner urgente: substitui o atual
             showBannerNow(Banner(nextId(), Content.INSPECTION_FAIL, "BÓNUS +${r.inspectionBonus.fmt()}", BannerKind.INSPECTION, 1_600), now)
         } else {
-            showBannerNow(Banner(nextId(), Content.DESTROY_TITLES.random(), null, BannerKind.DESTROY, 1_100), now)
+            showBannerNow(Banner(nextId(), Content.DESTROY_TITLES.random(), null, BannerKind.DESTROY, 1_300), now)
         }
         r.tableCelebration?.let { n ->
             enqueueBanner("$n MESAS DESTRUÍDAS!", Content.CELEBRATION_SUBTITLES.random(), BannerKind.CELEBRATION, 2_600, now)
