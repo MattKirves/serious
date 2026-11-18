@@ -610,9 +610,10 @@ private fun HenriqueBubble(line: HenriqueLine, g: StageGeo) {
     val density = LocalDensity.current
     val p = remember { Animatable(0f) }
     LaunchedEffect(line.id) { p.animateTo(1f, spring(0.45f, 500f)) }
-    val maxW = with(density) { (g.henLeft + g.henW * 0.44f).toDp() }.coerceAtLeast(150.dp).coerceAtMost(260.dp)
+    // Balão à esquerda e acima da cabeça, sem tapar a cara
+    val maxW = with(density) { (g.henLeft + g.henW * 0.40f).toDp() }.coerceAtLeast(150.dp).coerceAtMost(250.dp)
     val anchorX = with(density) { 8.dp.toPx() }
-    val anchorY = g.henTop + g.henH * 0.20f
+    val anchorY = g.henTop + g.henH * 0.07f
     SpeechBubble(
         line.text, line.style,
         Modifier

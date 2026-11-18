@@ -73,7 +73,7 @@ fun DrawScope.drawTable(size: Size, stage: Int, damage: TableDamage, inspection:
     val sd = w * 0.13f // profundidade do tampo
     val ap = w * 0.075f // espessura da frente
     if (stage >= 4) {
-        val split = damage.splitLine.map { Offset(it.x * w, it.y * h) }
+        val split = damage.splitLine.map { Offset(it.x * w, it.y * (sd + ap)) }
         val left = Path().apply {
             moveTo(-w, -h); lineTo(split.first().x, -h)
             split.forEach { lineTo(it.x, it.y) }

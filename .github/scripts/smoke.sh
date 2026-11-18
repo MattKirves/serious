@@ -55,8 +55,11 @@ sleep 0.3
 shot 05_destruicao
 burst 60
 shot 06_mais_mesas
-sleep 2
-burst 30
+# Capturas periódicas enquanto se joga, para apanhar o Cachopas e os eventos
+( for i in $(seq -w 1 16); do sleep 2.5; shot "play_$i"; done ) &
+SHOTS=$!
+burst 120
+wait $SHOTS
 shot 07_jogo_avancado
 
 adb shell input keyevent KEYCODE_BACK

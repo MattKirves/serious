@@ -168,15 +168,14 @@ fun MenuScreen(
                 }
             }
             // Cachopas a espreitar no canto inferior esquerdo
-            val cw = w * 0.34f
+            val cw = w * 0.38f
             Box(
                 Modifier
-                    .align(Alignment.BottomStart)
+                    .align(Alignment.CenterStart)
                     .size(cw)
                     .graphicsLayer {
-                        translationX = -cw.toPx() * (1f - peek.value * 0.75f)
-                        rotationZ = 25f - peek.value * 8f
-                        transformOrigin = TransformOrigin(0f, 1f)
+                        translationX = -cw.toPx() * (1f - peek.value * 0.62f)
+                        rotationZ = 18f
                     },
             ) {
                 Image(painterResource(R.drawable.cachopas), "Cachopas", modifier = Modifier.fillMaxSize())
@@ -184,7 +183,7 @@ fun MenuScreen(
             if (peek.value > 0.7f && peekLine != null) {
                 SpeechBubble(
                     peekLine!!, BubbleStyle.SPEECH,
-                    Modifier.align(Alignment.BottomStart).padding(start = cw * 0.55f, bottom = cw * 0.85f),
+                    Modifier.align(Alignment.CenterStart).padding(start = cw * 0.55f, bottom = cw * 1.25f),
                     fontSize = 15.sp, maxWidth = 170.dp, tailX = 0.15f,
                 )
             }
