@@ -72,22 +72,21 @@ shot 07_obra_mais
 # Jogar Lisboa: normais, depois Cascais (disputa) e a sede (licença)
 for round in $(seq 1 30); do
   if has_text "DISPUTAR!"; then
-    shot "08_disputa_aviso"
-    tap_text "DISPUTAR!"; sleep 0.5
-    burst 6
-    shot "09_disputa"
+    shot "08_disputa_aviso_r$round"
+    tap_text "DISPUTAR!"; sleep 0.8
+    shot "09_disputa_r$round"
     burst 30
-    shot "10_disputa_fim"
+    shot "10_disputa_fim_r$round"
     sleep 3
     continue
   fi
   if has_text "PEDIR LICENÇA"; then
-    shot "11_licenca_aviso"
-    tap_text "PEDIR LICENÇA"; sleep 0.3
-    burst 4
-    shot "12_licenca"
+    shot "11_licenca_aviso_r$round"
+    tap_text "PEDIR LICENÇA"; sleep 0.8
+    adb shell input tap 540 1300; adb shell input tap 540 1300
+    shot "12_licenca_r$round"
     burst 20
-    shot "13_licenca_fim"
+    shot "13_licenca_fim_r$round"
     sleep 3
     continue
   fi
