@@ -14,3 +14,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = "TapSerious"
 include(":app")
+include(":todos")
