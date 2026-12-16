@@ -47,7 +47,7 @@ burst() {
 
 adb logcat -c
 adb install -r "$APK"
-adb shell am start -n $PKG/.MainActivity
+adb shell am start -n $PKG/.MainActivity --ei smoke_tap_mult 6
 sleep 8
 shot 01_menu
 
@@ -74,9 +74,9 @@ for round in $(seq 1 30); do
   if has_text "DISPUTAR!"; then
     shot "08_disputa_aviso"
     tap_text "DISPUTAR!"; sleep 0.5
-    burst 10
+    burst 6
     shot "09_disputa"
-    burst 60
+    burst 30
     shot "10_disputa_fim"
     sleep 3
     continue
@@ -84,9 +84,9 @@ for round in $(seq 1 30); do
   if has_text "PEDIR LICENÇA"; then
     shot "11_licenca_aviso"
     tap_text "PEDIR LICENÇA"; sleep 0.3
-    burst 6
+    burst 4
     shot "12_licenca"
-    burst 30
+    burst 20
     shot "13_licenca_fim"
     sleep 3
     continue
@@ -127,7 +127,7 @@ adb shell input keyevent KEYCODE_BACK; sleep 1
 # Persistência + progresso offline: fechar, esperar mais de 60 s, reabrir
 adb shell am force-stop $PKG
 sleep 70
-adb shell am start -n $PKG/.MainActivity
+adb shell am start -n $PKG/.MainActivity --ei smoke_tap_mult 6
 sleep 5
 shot 27_reaberto
 tap_text "CONTINUAR"; sleep 2

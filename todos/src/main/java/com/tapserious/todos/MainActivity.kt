@@ -32,6 +32,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        // Só na versão de teste (debug): o smoke test do CI multiplica os toques do adb, que são lentos.
+        if (BuildConfig.DEBUG) vm.debugTapMultiplier = intent.getIntExtra("smoke_tap_mult", 1).coerceIn(1, 20)
         setContent {
             TodosTheme {
                 var screen by rememberSaveable { mutableStateOf(Screen.MENU) }

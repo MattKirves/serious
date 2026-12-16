@@ -119,6 +119,9 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
     val fx: SharedFlow<Fx> = _fx.asSharedFlow()
 
     private var running = false
+
+    /** Só usado pelo smoke test (versão debug, extra "smoke_tap_mult"); no jogo normal é sempre 1. */
+    var debugTapMultiplier = 1
     private var loop: Job? = null
     private var ownedSnapshot: List<Boolean> = emptyList()
     private var ownedCount = -1
@@ -215,7 +218,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         val e = engine ?: return
         if (paused() || count <= 0) return
         val inMinigame = e.license != null || e.duel != null
-        val w = e.tap(count)
+        val w = e.tap(count * debugTapMultiplier)
         if (inMinigame) {
             sound.play(if (e.license != null) Sfx.POP else Sfx.SLAP_1, 0.7f, Random.nextDouble(0.9, 1.2).toFloat())
             haptics.tap()
