@@ -74,17 +74,19 @@ for round in $(seq 1 30); do
   if has_text "DISPUTAR!"; then
     shot "08_disputa_aviso"
     tap_text "DISPUTAR!"; sleep 0.5
+    burst 10
     shot "09_disputa"
-    burst 25
+    burst 60
     shot "10_disputa_fim"
     sleep 3
     continue
   fi
   if has_text "PEDIR LICENÇA"; then
     shot "11_licenca_aviso"
-    tap_text "PEDIR LICENÇA"; sleep 0.5
+    tap_text "PEDIR LICENÇA"; sleep 0.3
+    burst 6
     shot "12_licenca"
-    burst 20
+    burst 30
     shot "13_licenca_fim"
     sleep 3
     continue

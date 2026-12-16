@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -362,7 +363,7 @@ private fun UpgradeCard(u: UpgradeView, onBuy: (Upgrade) -> Unit) {
 internal fun LicenseOverlay(l: LicenseView, vm: GameViewModel) {
     val onTaps = rememberUpdatedState<(Int, Offset) -> Unit> { n, _ -> vm.tap(n) }
     Box(
-        Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.78f)).tapCounter(onTaps),
+        Modifier.fillMaxSize().background(Palette.NavyDeep.copy(alpha = 0.97f)).tapCounter(onTaps),
         contentAlignment = Alignment.Center,
     ) {
         Column(
@@ -441,7 +442,7 @@ private fun Paperwork(stamped: Int, papers: Int) {
 internal fun DuelOverlay(d: DuelView, ui: UiState, vm: GameViewModel) {
     val onTaps = rememberUpdatedState<(Int, Offset) -> Unit> { n, _ -> vm.tap(n) }
     Box(
-        Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.8f)).tapCounter(onTaps),
+        Modifier.fillMaxSize().background(Palette.NavyDeep.copy(alpha = 0.97f)).tapCounter(onTaps),
         contentAlignment = Alignment.Center,
     ) {
         Column(
@@ -454,11 +455,11 @@ internal fun DuelOverlay(d: DuelView, ui: UiState, vm: GameViewModel) {
             Box(Modifier.fillMaxWidth().height(200.dp)) {
                 Image(
                     painterResource(R.drawable.henrique), "Henrique",
-                    modifier = Modifier.align(Alignment.BottomStart).width(190.dp),
+                    modifier = Modifier.align(Alignment.BottomStart).width(190.dp).aspectRatio(HENRIQUE_RATIO),
                 )
                 Image(
                     painterResource(R.drawable.cachopas), "Cachopas",
-                    modifier = Modifier.align(Alignment.BottomEnd).width(150.dp),
+                    modifier = Modifier.align(Alignment.BottomEnd).width(160.dp).aspectRatio(CACHOPAS_RATIO),
                 )
                 ComicText("VS", 46.sp, color = Palette.Yellow, modifier = Modifier.align(Alignment.Center))
                 ui.cachopas?.let { b ->
@@ -526,7 +527,7 @@ internal fun OfflineDialog(r: OfflineReport, onOk: () -> Unit) {
         ) {
             val ink = TextStyle(fontSize = 15.sp, color = Palette.Ink, textAlign = TextAlign.Center, lineHeight = 20.sp)
             ComicText("ENQUANTO ESTAVAS FORA", 26.sp, color = Palette.Yellow)
-            Text("${r.seconds.duration()} de trabalho da equipa", style = ink)
+            Text("Estiveste fora ${r.seconds.duration()}.", style = ink)
             ComicText("+${r.money.euros()}", 34.sp, color = Palette.Green)
             Text("em rendas", style = ink)
             if (r.sitesBuilt.isNotEmpty()) {

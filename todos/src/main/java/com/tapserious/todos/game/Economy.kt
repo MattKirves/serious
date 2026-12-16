@@ -34,7 +34,7 @@ object Economy {
 
     const val FRENZY_MULT = 3.0
     const val FRENZY_SECONDS = 10.0
-    const val FRENZY_OFFER_SECONDS = 5.0
+    const val FRENZY_OFFER_SECONDS = 7.0
     const val FRENZY_MIN_GAP = 45.0
     const val FRENZY_MAX_GAP = 90.0
 
@@ -77,5 +77,5 @@ object Economy {
     fun licenseSeconds(office: Int): Double = LICENSE_BASE_SECONDS + office
 
     fun duelPushPerTap(tools: Int): Double = 0.06 * (1 + min(tools, 50) * 0.004)
-    fun duelCachopasSpeed(index: Int): Double = 0.10 + 0.025 * index
+    fun duelCachopasSpeed(index: Int): Double = 0.09 + 0.02 * index
 }

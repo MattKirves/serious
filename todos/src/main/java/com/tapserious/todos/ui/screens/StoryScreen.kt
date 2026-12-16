@@ -12,6 +12,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -129,6 +130,7 @@ private fun StoryPanel(line: StoryLine, widthDp: Float) {
                         .align(Alignment.BottomCenter)
                         .padding(bottom = 40.dp)
                         .fillMaxWidth(0.92f)
+                        .aspectRatio(HENRIQUE_RATIO)
                         .graphicsLayer { if (line.style == LineStyle.SHOUT) { scaleX = 1.04f; scaleY = 1.04f } },
                 )
                 Column(Modifier.align(Alignment.TopCenter).padding(top = 64.dp, start = 16.dp, end = 16.dp)) {
@@ -148,7 +150,8 @@ private fun StoryPanel(line: StoryLine, widthDp: Float) {
                         .align(Alignment.BottomEnd)
                         .padding(bottom = 40.dp)
                         .offset(x = 12.dp)
-                        .width((widthDp * 0.75f).dp),
+                        .width((widthDp * 0.78f).dp)
+                        .aspectRatio(CACHOPAS_RATIO),
                 )
                 Column(Modifier.align(Alignment.TopStart).padding(top = 80.dp, start = 16.dp, end = 40.dp)) {
                     SpeechBubble(

@@ -13,3 +13,4 @@
 !app/debug.keystore
 release.keystore
 *.jks
+/todos/build/

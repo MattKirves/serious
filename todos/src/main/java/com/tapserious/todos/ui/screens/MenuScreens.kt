@@ -98,7 +98,7 @@ fun MenuScreen(
                 SpeechBubble(
                     "QUANTO SITES TU TENS?", LineStyle.SHOUT,
                     fontSize = 22.sp, maxWidth = 170.dp, seed = 4,
-                    modifier = Modifier.align(Alignment.TopStart).padding(top = 12.dp),
+                    modifier = Modifier.align(Alignment.TopEnd).padding(top = 4.dp),
                 )
             }
             Column(
@@ -167,7 +167,7 @@ fun StatsScreen(vm: GameViewModel, onBack: () -> Unit) {
             )
             Spacer(Modifier.size(12.dp))
             Column {
-                ComicText("ENG.º HENRIQUE", 24.sp, color = Palette.Paper, align = TextAlign.Start)
+                ComicText("HENRIQUE", 26.sp, color = Palette.Paper, align = TextAlign.Start)
                 Text("Engenheiro eletrotécnico (e muito mais).", style = SmallText)
                 Text("Sites em carteira: TODOS (ou quase).", style = SmallText)
             }

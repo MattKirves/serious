@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -55,6 +56,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -101,6 +103,10 @@ import com.tapserious.todos.vm.UiState
 import kotlinx.coroutines.launch
 import kotlin.math.ceil
 import kotlin.random.Random
+
+/** Proporções das imagens (largura / altura), para escalarem acima do tamanho natural. */
+internal const val CACHOPAS_RATIO = 320f / 317f
+internal const val HENRIQUE_RATIO = 760f / 737f
 
 enum class Tab(val label: String) { OBRA("OBRA"), MAPA("MAPA"), ARMAZEM("ARMAZÉM") }
 
@@ -306,6 +312,7 @@ private fun ObraTab(vm: GameViewModel, ui: UiState) {
     BoxWithConstraints(
         Modifier
             .fillMaxSize()
+            .clipToBounds()
             .onSizeChanged { box = it }
             .graphicsLayer {
                 val s = shake.value
@@ -375,6 +382,7 @@ private fun ObraTab(vm: GameViewModel, ui: UiState) {
                 .padding(bottom = bottomPanel - 6.dp)
                 .offset(x = (-10).dp)
                 .width(henW)
+                .aspectRatio(HENRIQUE_RATIO)
                 .graphicsLayer {
                     val k = kick.value
                     scaleX = 1f + k * 0.02f
@@ -412,7 +420,7 @@ private fun ObraTab(vm: GameViewModel, ui: UiState) {
                 Image(
                     painterResource(R.drawable.cachopas),
                     contentDescription = "Cachopas",
-                    modifier = Modifier.width(maxW * 0.30f).offset(x = 18.dp).graphicsLayer { rotationZ = -6f },
+                    modifier = Modifier.width(maxW * 0.32f).aspectRatio(CACHOPAS_RATIO).offset(x = 18.dp).graphicsLayer { rotationZ = -6f },
                 )
             }
         }
@@ -489,7 +497,12 @@ private fun ProgressPanel(ui: UiState, modifier: Modifier) {
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                if (ui.site == null) "CONCLUÍDO" else ui.stage.label,
+                when {
+                    ui.site == null -> "CONCLUÍDO"
+                    ui.blocker == Blocker.NEEDS_DUEL -> "À ESPERA DA DISPUTA"
+                    ui.blocker == Blocker.NEEDS_LICENSE || ui.blocker == Blocker.LICENSE_COOLDOWN -> "À ESPERA DA LICENÇA"
+                    else -> ui.stage.label
+                },
                 style = TextStyle(fontFamily = Bangers, fontSize = 20.sp, color = Palette.Cyan, letterSpacing = 1.sp),
                 modifier = Modifier.weight(1f),
             )
