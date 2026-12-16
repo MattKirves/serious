@@ -84,6 +84,19 @@ jobs:
           fi
           ls -la dist
 
+      - name: Publicar APKs no ramo apk-builds (para descarregar sem ZIP)
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/eu-tenho-todos')
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p /tmp/apk-builds && cp dist/*-debug-*.apk /tmp/apk-builds/
+          cd /tmp/apk-builds
+          for f in *-debug-*.apk; do mv "$f" "$(echo "$f" | sed -E 's/-[0-9a-f]{7}\.apk$/.apk/')"; done
+          echo "Commit ${GITHUB_SHA} (${GITHUB_REF_NAME})" > LEIA-ME.txt
+          git init -q && git checkout -q -b apk-builds && git add -A
+          git -c user.name=ci -c user.email=ci@localhost commit -qm "APKs ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" apk-builds
+
       - name: Artefacto — APK debug
         uses: actions/upload-artifact@v4
         with:
