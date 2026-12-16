@@ -6,6 +6,9 @@ Jogo arcade para Android, de toque infinito. O Henrique — engenheiro eletroté
 
 > TAP THE TABLE. DESTROY THE PROJECT. CACHOPAS IS WATCHING.
 
+> **Novo:** o segundo jogo, **EU TENHO TODOS!** (um site em cada um dos 308 concelhos de Portugal),
+> está no módulo [`todos/`](todos/README.md). É uma app à parte que se instala ao lado desta.
+
 ---
 
 ## 1. O que é o jogo
